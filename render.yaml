@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: seans
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      # Ключи ИИ. Значения НЕ в коде — задаются в панели Render (Environment).
+      # Каждый НЕОБЯЗАТЕЛЕН: без ключа соответствующий режим просто скажет, что
+      # не подключён; остальной сайт работает как обычно. Пустое значение при
+      # деплое Blueprint оставлять МОЖНО (в отличие от SnapDeploy).
+      - key: GROQ_API_KEY      # быстрый режим — Llama 4 Scout
+        sync: false
+      - key: GEMINI_API_KEY    # умный режим + генерация картинок — Google Gemini
+        sync: false
+      # Остальные переменные — по желанию, добавьте вручную в Render → Environment.
+      # (модели Gemini ЗАШИТЫ в код: gemini-2.5-flash / gemini-2.5-flash-image):
+      #   LiveKit (демка через SFU): LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET
+      #   TURN одним ключом (P2P):    METERED (+ METERED_DOMAIN)
+      #   TURN классический (P2P):    TURN_URL, TURN_USER, TURN_PASS
+      #   Экономия памяти (free tier): MAX_MEDIA_MB (напр. 20)
